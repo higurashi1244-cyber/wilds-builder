@@ -1,4 +1,4 @@
-const C='wilds-v28';const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const C='wilds-v29';const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('wilds-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(C).then(async c=>{try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r;}catch{ return (await c.match(e.request))||(e.request.mode==='navigate'?await c.match('./index.html'):Response.error())||Response.error();}}));});
